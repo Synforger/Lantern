@@ -1,0 +1,71 @@
+# =============================================================================
+# claude-code-statusline / Taskfile
+# =============================================================================
+# This file is the repository's own. The template's common tasks (ci, docs,
+# versions, audit, release, GitHub settings, template sync) come from
+# .tooling/Taskfile.yml, included below. Do not repeat them here; only `audit`
+# and `gen-notices` may be excluded from the include and rewritten.
+#
+# `ci:repo` is the repository's part of `task ci`.
+# =============================================================================
+
+version: '3'
+
+includes:
+  template:
+    taskfile: ./.tooling/Taskfile.yml
+    flatten: true
+
+tasks:
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  ci:repo:
+    desc: This repository's gates (run by `task ci`)
+    cmds:
+      - task: lint
+      - task: test:unit
+
+  # ---------------------------------------------------------------------------
+  # The repository's verbs. The names are the same in every derived repository;
+  # a verb this repository has nothing for stays a stub.
+  # ---------------------------------------------------------------------------
+  setup:
+    desc: Install the runtime requirement (jq)
+    cmds:
+      - command -v jq >/dev/null || brew install jq || sudo apt install -y jq
+      - chmod +x src/statusline.sh src/rotate-usage-log.sh
+
+  update:
+    desc: Update dependencies (stub)
+    cmds:
+      - echo "task update is a stub — define your stack's update command"
+
+  lint:
+    desc: Syntax-check the statusline scripts
+    cmds:
+      - bash -n src/statusline.sh
+      - bash -n src/rotate-usage-log.sh
+
+  test:unit:
+    desc: Run the statusline and usage-log rotation tests on a made-up HOME
+    cmds:
+      - bash tests/test-statusline.sh
+      - bash tests/test-rotate-usage-log.sh
+
+  test:integration:
+    desc: Run integration tests (stub)
+    cmds:
+      - echo "task test:integration is a stub — define your stack's integration test command"
+
+  build:
+    desc: Build artefacts (stub)
+    cmds:
+      - echo "task build is a stub — define your stack's build command"
+
+  run:
+    desc: Run the application (stub)
+    cmds:
+      - echo "task run is a stub — define your stack's run command"
