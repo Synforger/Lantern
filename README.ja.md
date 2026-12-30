@@ -1,4 +1,4 @@
-# claude-code-statusline
+# Lantern
 
 > 🇬🇧 English: [README.md](README.md)
 
@@ -43,7 +43,7 @@ sudo apt install jq
 1. このリポジトリを clone またはダウンロード:
 
 ```bash
-git clone https://github.com/synforger/claude-code-statusline.git
+git clone https://github.com/Synforger/Lantern.git
 ```
 
 2. スクリプト 2 本に実行権限を付与 (未付与の場合):

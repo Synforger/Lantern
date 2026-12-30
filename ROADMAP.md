@@ -1,4 +1,4 @@
-# Roadmap — Synforger/claude-code-statusline
+# Roadmap — Synforger/Lantern
 
 > 個人プロジェクトです。 「今安定して使えるのか / 何が作りかけか」 を判断するための一覧。
 
