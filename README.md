@@ -1,4 +1,4 @@
-# claude-code-statusline
+# Lantern
 
 > 🇯🇵 日本語版: [README.ja.md](README.ja.md)
 
@@ -43,7 +43,7 @@ sudo apt install jq
 1. Clone or download this repository:
 
 ```bash
-git clone https://github.com/synforger/claude-code-statusline.git
+git clone https://github.com/Synforger/Lantern.git
 ```
 
 2. Make the scripts executable (if not already):
